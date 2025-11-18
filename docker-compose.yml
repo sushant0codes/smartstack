@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+
+  backend:
+    build: ./backend
+    container_name: smartstack-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app:/app/app
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - smartstack-net
+
+  frontend:
+    build: ./frontend
+    container_name: smartstack-frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+    networks:
+      - smartstack-net
+
+networks:
+  smartstack-net:
+    driver: bridge

@@ -1,0 +1,16 @@
+/* reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* base */
+html, body, #root { height: 100%; }
+body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: linear-gradient(135deg,#0b1220 0%,#3b0764 50%,#000 100%); color:#fff; }
+
+/* small helpers */
+.animate-fade-in { animation: fadeIn 0.45s ease-in-out forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px);} to { opacity: 1; transform: translateY(0);} }
+
+/* ensure pre wraps */
+pre { white-space: pre-wrap; word-break: break-word; }
+
+/* accessible focus */
+button:focus, input:focus { outline: 3px solid rgba(99,102,241,0.18); outline-offset: 2px; }
